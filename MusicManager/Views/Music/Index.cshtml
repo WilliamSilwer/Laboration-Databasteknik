@@ -12,29 +12,54 @@
 <h2>Våra artister</h2>
 
 <p>
-    <a asp-controller="Music" asp-action="AddArtist">
+    <a asp-controller="Music" asp-action="AddArtist" class="btn btn-success mb-3">
         Lägg till en ny artist
     </a>
 </p>
 
-<table>
-    <thead>
+<p>
+    <a asp-controller="Music"
+       asp-action="ArtistsAndSongs"
+       class="btn btn-primary mb-3">
+        Visa artister och låtar
+    </a>
+</p>
+
+<p>
+    <a asp-controller="Music"
+       asp-action="Statistics"
+       class="btn btn-info mb-3">
+        Visa artiststatistik
+    </a>
+</p> 
+
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
         <tr>
             <th>Namn</th>
+            <th>Favorit</th>
+            <th>Åtgärd</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var artist in Model)
         {
             <tr>
-                <td> <a asp-controller="Music" 
-                        asp-action="Details" 
-                        asp-route-id="@artist.Id">@artist.Name
-                    </a>
+                <td>
+                    @artist.Name
+                </td>
+                <td> 
                     @if (ViewBag.FavoriteArtistId == artist.Id)
                     {
                         <strong>  ⭐️ Min favorit </strong>
                     }    
+                </td>
+                <td>
+                    <a asp-controller="Music" asp-action="Details" asp-route-id="@artist.Id" class="btn btn-primary btn-sm"> Visa detaljer
+
+                    </a>
                 </td>
             </tr>
         }

@@ -1,0 +1,55 @@
+
+@model IEnumerable<MusicManager.Models.ArtistAndSongsCount>
+
+@{
+    ViewData["Title"] = "Artiststatistik";
+}
+
+<h1>Artiststatistik</h1>
+<p>Antal registrerade låtar per artist.</p>
+
+<div style="max-width: 900px; margin: 30px auto;">
+    <canvas id="artistChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const artistNames = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(a => a.ArtistName)));
+    const songCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(a => a.SongCount)));
+
+    const ctx = document.getElementById('artistChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: artistNames,
+            datasets: [{
+                label: 'Antal låtar',
+                data: songCounts,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    title: {
+                        display: true,
+                        text: 'Antal låtar'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Artister'
+                    }
+                }
+            }
+        }
+    });
+</script>

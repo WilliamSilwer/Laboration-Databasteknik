@@ -1,0 +1,124 @@
+
+@model IEnumerable<MusicManager.Models.ArtistAndSongsModel>
+
+@{
+    ViewData["Title"] = "Artister och låtar";
+}
+
+<h1>Artister och deras låtar</h1>
+
+
+
+<form asp-controller="Music" asp-action="ArtistsAndSongs" method="get" class="mb-4">
+
+    <div class="row g-2">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="searchTerm"
+                   value="@ViewBag.SearchTerm"
+                   class="form-control"
+                   placeholder="Sök efter artist eller låt..." />
+        </div>
+
+        <div class="col-md-3">
+            <select name="country" class="form-select">
+                <option value="">Alla länder</option>
+
+                @foreach (var country in ViewBag.Countries)
+                {
+                    <option value="@country"
+                            selected="@(ViewBag.Country == country)">
+                        @country
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="sortOrder" class="form-select">
+                <option value="name_asc" selected="@(ViewBag.SortOrder == "name_asc")">Artistnamn A-Ö</option>
+                <option value="name_desc" selected="@(ViewBag.SortOrder == "name_desc")">Artistnamn Ö-A</option>
+                <option value="birth_asc" selected="@(ViewBag.SortOrder == "birth_asc")">Födelseår stigande</option>
+                <option value="birth_desc" selected="@(ViewBag.SortOrder == "birth_desc")">Födelseår fallande</option>
+                <option value="song_asc" selected="@(ViewBag.SortOrder == "song_asc")">Låtar A-Ö</option>
+                <option value="song_desc" selected="@(ViewBag.SortOrder == "song_desc")">Låtar Ö-A</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">
+                Sök / Filtrera
+            </button>
+
+            <a asp-controller="Music"
+               asp-action="ArtistsAndSongs"
+               class="btn btn-outline-secondary">
+                Rensa
+            </a>
+        </div>
+
+    </div>
+
+</form>
+
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Artist</th>
+            <th>Födelseår</th>
+            <th>Land</th>
+            <th>Låtar</th>
+            <th>Lägg till låt</th>
+        </tr>
+    </thead>
+
+
+
+    <tbody>
+        @foreach (var artist in Model)
+        {
+            <tr>
+                <td>@artist.Name</td>
+                <td>@artist.BirthYear</td>
+                <td>@artist.Country</td>
+                <td>@artist.SongTitles</td>
+            
+
+            <td>
+            <form asp-controller="Music"
+                  asp-action="AddSongToArtist"
+                  method="post">
+
+                <input type="hidden"
+                       name="artistId"
+                       value="@artist.Id" />
+
+                <select name="songId" class="form-select mb-2">
+                    <option value="">Välj låt</option>
+
+                    @foreach (var song in (List<MusicManager.Models.Song>)ViewBag.Songs)
+                    {
+                        <option value="@song.Id">@song.Title</option>
+                    }
+                </select>
+
+                <button type="submit" class="btn btn-success btn-sm">
+                    Lägg till
+                </button>
+            </form>
+        </td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+
+
+<a asp-controller="Music"
+   asp-action="Index"
+   class="btn btn-outline-secondary">
+    Tillbaka till artistlistan
+</a>

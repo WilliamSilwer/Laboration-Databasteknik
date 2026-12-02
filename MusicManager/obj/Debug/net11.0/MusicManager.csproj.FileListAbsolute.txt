@@ -109,3 +109,5 @@
 /Users/williamsilwerfeldtohman/Databasteknik - Laborationer/Laboration-Databasteknik/MusicManager/obj/Debug/net11.0/MusicManager.genruntimeconfig.cache
 /Users/williamsilwerfeldtohman/Databasteknik - Laborationer/Laboration-Databasteknik/MusicManager/obj/Debug/net11.0/ref/MusicManager.dll
 /Users/williamsilwerfeldtohman/Databasteknik - Laborationer/Laboration-Databasteknik/MusicManager/obj/Debug/net11.0/MusicMan.D3AF0245.Up2Date
+/Users/williamsilwerfeldtohman/Databasteknik - Laborationer/Laboration-Databasteknik/MusicManager/bin/Debug/net11.0/Npgsql.dll
+/Users/williamsilwerfeldtohman/Databasteknik - Laborationer/Laboration-Databasteknik/MusicManager/obj/Debug/net11.0/MusicManager.csproj.AssemblyReference.cache

@@ -2,11 +2,57 @@
 
 <h1>Artist Information</h1>
 
+
+@if (ViewBag.IsEditing == true)
+{
+    <h2>Redigera artist</h2>
+
+    <form asp-controller="Music" asp-action="EditArtist" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group mb-3">
+            <label asp-for="Name">Artistnamn</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="BirthYear">Födelseår</label>
+            <input asp-for="BirthYear" class="form-control" />
+            <span asp-validation-for="BirthYear" class="text-danger"></span>
+        </div> 
+
+        <div class="form-group mb-3">
+            <label asp-for="Country">Land</label>
+            <input asp-for="Country" class="form-control" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Spara ändringar</button>
+
+        <a asp-controller="Music" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Avbryt</a>
+        
+    </form>
+}
+else
+{
+
+
+
 <p><strong>ID:</strong> @Model.Id</p>
 <p><strong>Namn:</strong> @Model.Name</p>
 <p><strong>Födelseår:</strong> @Model.BirthYear</p>
 <p><strong>Land:</strong> @Model.Country</p>
 
+<div class="d-flex gap-2 flex-wrap mb-3">
+
+<a asp-controller="Music" asp-action="Details" asp-route-id="@Model.Id" asp-route-edit="true" class="btn btn-primary">Redigera</a>
+
+<form asp-controller="Music" asp-action="DeleteArtist" method="post" onsubmit="return confirm('Är du säker på att du vill ta bort denna artist?');">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Ta bort artist</button>
+</form>
+</div>
 <form asp-controller="Music" asp-action="SetFavorite" method="post" id="favoriteForm">
     <input type="hidden" name="id" value="@Model.Id" />
     <label>
@@ -17,4 +63,7 @@
 
 </form>
 
-<a asp-controller="Music" asp-action="Index">Tillbaka till artistlistan</a>
+}
+<br />
+
+<a asp-controller="Music" asp-action="Index" class="btn btn-outline-secondary">Tillbaka till artistlistan</a>

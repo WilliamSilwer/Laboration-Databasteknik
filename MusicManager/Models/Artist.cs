@@ -11,7 +11,7 @@ public class Artist
     public string Name { get; set;} = string.Empty;
 
     [Range(1, 2026, ErrorMessage = "Ange ett giltigt födelseår.")]
-    public int BirthYear { get; set;}
+    public int? BirthYear { get; set;}
 
     [Required(ErrorMessage = "Ange artistens land.")]
     public string Country { get; set;} = string.Empty;
